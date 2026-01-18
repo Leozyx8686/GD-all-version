@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GD Historia: El Archivo de leozyx</title>
+    <style>
+        /* Estética azul y amarillo de leozyx */
+        body { background-color: #0000FF; color: #fff; font-family: Arial, sans-serif; text-align: center; padding: 10px; overflow-x: hidden; user-select: none; }
+        .container { border: 3px solid #FFFF00; padding: 15px; display: inline-block; background-color: #000055; max-width: 98%; box-shadow: 0 0 20px #000; }
+        h1 { color: #FFFF00; text-shadow: 2px 2px #000; font-size: 1.5rem; margin-bottom: 10px; }
+        
+        /* Ajuste para que NO se quiten las versiones */
+        .seccion-botones { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 8px; 
+            justify-content: center; 
+            max-width: 800px; 
+            margin: 0 auto; 
+        }
+        .btn-amarillo { 
+            display: block; 
+            background-color: #FFFF00; 
+            color: #000; 
+            padding: 8px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            border: 2px solid #DAA520; 
+            font-size: 0.9rem;
+            min-width: 100px;
+        }
+
+        /* Cubo Guardián Amarillo con cara Azul */
+        #cubo-activador { width: 60px; height: 60px; background-color: #FFFF00; margin: 20px auto; border: 3px solid #000; cursor: pointer; position: relative; }
+        .ojo { position: absolute; width: 10px; height: 10px; background-color: #0000FF; top: 15px; }
+        .ojo.izq { left: 12px; } .ojo.der { right: 12px; }
+        .boca { position: absolute; width: 30px; height: 5px; background-color: #0000FF; bottom: 15px; left: 15px; }
+
+        /* Minijuego Nivel HG */
+        #game-container { display: none; margin: 20px auto; border: 2px solid #FFFF00; background: #000; position: relative; width: 320px; height: 160px; overflow: hidden; }
+        #player { width: 25px; height: 25px; background: #FFFF00; position: absolute; bottom: 0; left: 40px; border: 2px solid #0000FF; }
+        #obstacle { width: 20px; height: 25px; background: #FF0000; position: absolute; bottom: 0; right: -30px; }
+        #pause-btn { position: absolute; top: 5px; right: 5px; background: #FFFF00; color: #000; border: none; font-weight: bold; z-index: 10; cursor: pointer; }
+        #menu-pausa { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 20; padding-top: 30px; }
+        .btn-salir { background: #FF0000; color: #fff; border: none; padding: 10px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        
+        #timer { position: absolute; top: 5px; left: 5px; color: #FFFF00; font-size: 12px; }
+        .footer { margin-top: 20px; color: #ccc; font-size: 0.8em; border-top: 1px solid #FFFF00; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>GEOMETRY DASH: EL RESET DE JUEGOS</h1>
+        
+        <div class="seccion-botones">
+            <a href="https://mega.nz/file/8RkQnarB#9FZErjsb_6WB4m4Xmx3Zz0qeb2SrNw5ZWtCoo-prsDQ" target="_blank" class="btn-amarillo">GD 1.0</a>
+            <a href="https://mega.nz/file/IZdSjT6J#1B1gddbGUNSn0lA3wiKKyTb0Frrc9oCXdp2ba2Ue970" target="_blank" class="btn-amarillo">GD 1.1</a>
+            <a href="https://mega.nz/file/RRkniCzZ#COSXL6HNhOy2RPm9eRUqgQaGvyrHJefokjqug6ulzK4" target="_blank" class="btn-amarillo">GD 1.2</a>
+            <a href="https://mega.nz/file/sVMCDa6S#trOsiRBFSvha8NNo7FNjiF5TSkwjUuPFwTtSlb-ED6k" target="_blank" class="btn-amarillo">GD 1.3</a>
+            <a href="https://mega.nz/file/EE9SFbbA#cxzfs_eSQbdynOl0PPkurrP6uQVGQoDLHUYejg-vFv0" target="_blank" class="btn-amarillo">GD 1.4</a>
+            <a href="https://mega.nz/file/YA83BaIb#zEWsK0bv7L4it5fZe35BLxOi-EpbaWrrglZPTT0bQEU" target="_blank" class="btn-amarillo">GD 1.5</a>
+            <a href="https://mega.nz/file/BQN0iCLa#KposHxDSRBPpGqvnqNDupKhihvNhFDTSuo5Bf4LSB8U" target="_blank" class="btn-amarillo">GD 1.6</a>
+            <a href="https://mega.nz/file/tYlFhRjA#qT3Z6kY-XODUedfiG5tDI9IerqfoLwzHtJ1BJJjWe0E" target="_blank" class="btn-amarillo">GD 1.7</a>
+            <a href="https://mega.nz/file/hREEhJjZ#ESHvF5ngo9WyXPEC8v4KFtY7Uz3_KV9oSCnRp0ZX8yU" target="_blank" class="btn-amarillo">GD 1.8</a>
+            <a href="https://mega.nz/file/4AdllY6Z#y6j7hujw2HjaGrecm0PDfUr2ZNA1OX2HA-VqGtuTIzY" target="_blank" class="btn-amarillo">GD 1.9</a>
+            <a href="https://mega.nz/file/xFdyibRD#SrE-wgqGCsusQmTYqVFts9dk5wCJlq8XJ7Is8m_GBJI" target="_blank" class="btn-amarillo">GD 2.0</a>
+            <a href="https://mega.nz/file/5cFEEa4a#LUde77im4_Iz6Q90D-YjZhleinBxu_FHaH96LafJTEw" target="_blank" class="btn-amarillo">GD 2.1</a>
+            <a href="https://mega.nz/file/JIsgUSjD#9c_anJP0i02qYWgyaB3jkjuQ1A6LHzXX8BEf7NvTj1g" target="_blank" class="btn-amarillo">GD 2.11</a>
+            <a href="https://mega.nz/file/tQl1xQKB#D8vxyZqC_RVA-T8VM7lNnQ0FCVoh_FSLLJvn6ONaQXM" target="_blank" class="btn-amarillo">GD 2.2</a>
+            <a href="https://mega.nz/file/ZUMFwYBa#Ydmxj7CemZOwt3MzKZX8EmD4BAHlgqDqxOVf3svIAKA" target="_blank" class="btn-amarillo">GD 2.207</a>
+        </div>
+
+        <p id="instruccion" style="margin-top:15px;">Toca al cubo 3 veces para el <strong>Nivel HG (Easy)</strong></p>
+        <div id="cubo-activador" onclick="activarJuego()">
+            <div class="ojo izq"></div><div class="ojo der"></div><div class="boca"></div>
+        </div>
+
+        <div id="game-container" onclick="saltar()">
+            <div id="timer">Nivel HG: 54s</div>
+            <button id="pause-btn" onclick="pausar(event)">||</button>
+            <div id="player"></div>
+            <div id="obstacle"></div>
+            <div id="menu-pausa">
+                <p style="color:#FFFF00">PAUSA</p>
+                <button onclick="pausar(event)" style="background:#FFFF00; border:none; padding:5px; font-weight:bold;">CONTINUAR</button><br>
+                <button class="btn-salir" onclick="salirJuego(event)">SALIR</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p style="color: #FFFF00; font-weight: bold; margin: 5px;">Récord de leozyx: 26% en Time Machine</p>
+            <p style="margin: 5px;">14% TOE2 | 24% Cycles | 35% Chain Breaker</p>
+            <p style="margin: 5px; font-size: 0.7em;">Función desenterrada tras 12 años, 5 meses y 2 días.</p>
+        </div>
+    </div>
+
+    <script>
+        let clics = 0;
+        let gameActive = false;
+        let paused = false;
+        let timeLeft = 54;
+        let gameInterval, timerInterval;
+
+        function activarJuego() {
+            clics++;
+            if (clics === 3) {
+                clics = 0;
+                document.getElementById('game-container').style.display = "block";
+                document.getElementById('cubo-activador').style.display = "none";
+                document.getElementById('instruccion').style.display = "none";
+                iniciarPartida();
+            }
+        }
+
+        function saltar() {
+            if (!gameActive || paused) return;
+            const p = document.getElementById('player');
+            if (p.style.bottom === "0px" || p.style.bottom === "") {
+                p.style.bottom = "60px";
+                setTimeout(() => { p.style.bottom = "0px"; }, 350);
+            }
+        }
+
+        function pausar(e) {
+            e.stopPropagation();
+            paused = !paused;
+            document.getElementById('menu-pausa').style.display = paused ? "block" : "none";
+        }
+
+        function salirJuego(e) {
+            e.stopPropagation();
+            gameActive = false;
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            document.getElementById('game-container').style.display = "none";
+            document.getElementById('menu-pausa').style.display = "none";
+            document.getElementById('cubo-activador').style.display = "block";
+            document.getElementById('instruccion').style.display = "block";
+        }
+
+        function iniciarPartida() {
+            gameActive = true;
+            timeLeft = 54;
+            let obs = document.getElementById('obstacle');
+            let pos = 320;
+
+            gameInterval = setInterval(() => {
+                if (paused) return;
+                pos -= 6;
+                if (pos < -20) pos = 320;
+                obs.style.left = pos + "px";
+
+                let pBottom = parseInt(window.getComputedStyle(document.getElementById('player')).bottom);
+                if (pos < 65 && pos > 40 && pBottom < 25) {
+                    alert("Game Over - Intenta de nuevo");
+                    pos = 320;
+                }
+            }, 20);
+
+            timerInterval = setInterval(() => {
+                if (paused) return;
+                timeLeft--;
+                document.getElementById('timer').innerText = "Nivel HG: " + timeLeft + "s";
+                if (timeLeft <= 0) {
+                    alert("¡Nivel HG Completado!");
+                    salirJuego({stopPropagation: () => {}});
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+
+<p style="color: yellow; font-size: 10px;">Sitio Oficial de leozyx. Si el enlace no es github.io, puede ser una copia falsa.</p>
+
